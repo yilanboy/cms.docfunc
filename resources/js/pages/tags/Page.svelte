@@ -193,11 +193,12 @@
                         Delete Tag
                     </h3>
                     <div class="mt-2">
-                        <p class=" text-gray-500">
+                        <p class="text-gray-500">
                             Are you sure you want to delete the tag "<span
                                 class="font-medium text-gray-900"
-                                >{tagToDelete ? tagToDelete.name : ''}</span
-                            >"? This action cannot be undone.
+                            >
+                                {tagToDelete ? tagToDelete.name : ''}
+                            </span>"? This action cannot be undone.
                         </p>
                     </div>
                 </div>
@@ -236,9 +237,9 @@
                 <div class="mt-4 flex gap-4 sm:mt-0 sm:ml-16 sm:flex-none">
                     <form onsubmit={preventDefault(searchTags)}>
                         <div>
-                            <label for="search-tag" class="hidden"
-                                >Search Tag</label
-                            >
+                            <label for="search-tag" class="hidden">
+                                Search Tag
+                            </label>
                             <div class="grid grid-cols-1">
                                 <input
                                     id="search-tag"
@@ -289,9 +290,9 @@
                                         scope="col"
                                         class="relative py-3.5 pr-4 pl-3 sm:pr-0"
                                     >
-                                        <span class="sr-only"
-                                            >Edit and Delete</span
-                                        >
+                                        <span class="sr-only">
+                                            Edit and Delete
+                                        </span>
                                     </th>
                                 </tr>
                             </thead>
@@ -316,7 +317,8 @@
                                                     openEditDialog(
                                                         tag.id,
                                                         tag.name,
-                                                    )}
+                                                    )
+                                                }
                                                 class="cursor-pointer text-blue-600 hover:text-blue-900"
                                             >
                                                 Edit
@@ -327,7 +329,8 @@
                                                     openDeleteDialog(
                                                         tag.id,
                                                         tag.name,
-                                                    )}
+                                                    )
+                                                }
                                                 class="cursor-pointer text-red-600 hover:text-red-900"
                                             >
                                                 Delete

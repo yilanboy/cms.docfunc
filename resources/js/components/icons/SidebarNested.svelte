@@ -19,8 +19,10 @@
     />
     <path
         class="transition-all duration-300 ease-in-out"
-        d={isExpanded
-            ? 'M2 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z'
-            : 'M2 4a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z'}
+        d={
+            isExpanded
+                ? 'M2 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z'
+                : 'M2 4a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z'
+        }
     />
 </svg>

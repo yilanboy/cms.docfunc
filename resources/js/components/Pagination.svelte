@@ -1,6 +1,7 @@
 <script lang="ts">
     import { ArrowLeft, ArrowRight } from '@lucide/svelte/icons';
     import { inertia } from '@inertiajs/svelte';
+    import { fromAction } from 'svelte/attachments';
 
     interface Props {
         meta: {
@@ -25,7 +26,7 @@
         <div class="-mt-px flex w-0 flex-1">
             {#if meta.links[0].url}
                 <a
-                    use:inertia
+                    {@attach fromAction(inertia, () => ({}))}
                     href={meta.links[0].url}
                     class="inline-flex items-center border-t-2 border-transparent pt-4 pr-1 text-base font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700"
                 >
@@ -44,10 +45,15 @@
         <div class="hidden md:-mt-px md:flex">
             <!-- Remove the first and last links,  -->
             <!-- which are previous page and next page links -->
-            {#each meta.links.slice(1, meta.links.length - 1) as link, index (index + link.label + String(link.url))}
+            {#each
+                meta.links.slice(
+                    1,
+                    meta.links.length - 1,
+                ) as link, index (index + link.label + String(link.url))
+            }
                 {#if link.url !== null}
                     <a
-                        use:inertia
+                        {@attach fromAction(inertia, () => ({}))}
                         href={link.url}
                         class={{
                             'border-blue-500 text-blue-600': link.active,
@@ -70,7 +76,7 @@
         <div class="-mt-px flex w-0 flex-1 justify-end">
             {#if meta.links[meta.links.length - 1].url}
                 <a
-                    use:inertia
+                    {@attach fromAction(inertia, () => ({}))}
                     href={meta.links[meta.links.length - 1].url}
                     class="inline-flex items-center border-t-2 border-transparent pt-4 pr-1 text-base font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700"
                 >

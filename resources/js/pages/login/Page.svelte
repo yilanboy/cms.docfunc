@@ -3,6 +3,7 @@
     import PasskeyLoginController from '@/actions/App/Http/Controllers/Auth/PasskeyLoginController';
     import ForgotPasswordController from '@/actions/App/Http/Controllers/Auth/ForgotPasswordController';
     import { inertia, page, Form } from '@inertiajs/svelte';
+    import { fromAction } from 'svelte/attachments';
     import { ChevronLeft } from '@lucide/svelte/icons';
     import { back } from '@/helpers';
     import InputWithLabel from '@/components/forms/InputWithLabel.svelte';
@@ -126,7 +127,7 @@
 
                         <div class="text-base">
                             <a
-                                use:inertia
+                                {@attach fromAction(inertia, () => ({}))}
                                 href={ForgotPasswordController.create().url}
                                 class="font-semibold text-blue-600 hover:text-blue-500"
                             >

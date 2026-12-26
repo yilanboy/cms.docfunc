@@ -1,5 +1,6 @@
 <script lang="ts">
     import { inertia, page } from '@inertiajs/svelte';
+    import { fromAction } from 'svelte/attachments';
     import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
     import PasswordController from '@/actions/App/Http/Controllers/Settings/PasswordController';
     import PasskeyController from '@/actions/App/Http/Controllers/Settings/PasskeyController';
@@ -8,7 +9,7 @@
 <ul class="flex flex-col gap-1 sm:w-full sm:max-w-sm">
     <li>
         <a
-            use:inertia
+            {@attach fromAction(inertia, () => ({}))}
             href={ProfileController.edit().url}
             class={{
                 'bg-zinc-100': page.url === ProfileController.edit().url,
@@ -21,7 +22,7 @@
     </li>
     <li>
         <a
-            use:inertia
+            {@attach fromAction(inertia, () => ({}))}
             href={PasswordController.edit().url}
             class={{
                 'bg-zinc-100': page.url === PasswordController.edit().url,
@@ -35,7 +36,7 @@
 
     <li>
         <a
-            use:inertia
+            {@attach fromAction(inertia, () => ({}))}
             href={PasskeyController.edit().url}
             class={{
                 'bg-zinc-100': page.url === PasskeyController.edit().url,

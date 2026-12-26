@@ -1,5 +1,6 @@
 <script lang="ts">
     import { inertia, page } from '@inertiajs/svelte';
+    import { fromAction } from 'svelte/attachments';
     import { Home, Link, Tag, FolderTree, Settings, X } from '@lucide/svelte';
     import { fade } from 'svelte/transition';
     import { untrack } from 'svelte';
@@ -78,7 +79,7 @@
                     <ul role="list" class="-mx-2 space-y-1">
                         <li>
                             <a
-                                use:inertia
+                                {@attach fromAction(inertia, () => ({}))}
                                 href={DashboardController.index().url}
                                 class={{
                                     'bg-zinc-100 text-blue-600':
@@ -97,7 +98,7 @@
 
                         <li>
                             <a
-                                use:inertia
+                                {@attach fromAction(inertia, () => ({}))}
                                 href={LinkController.index().url}
                                 class={{
                                     'bg-zinc-100 text-blue-600':
@@ -118,7 +119,7 @@
 
                         <li>
                             <a
-                                use:inertia
+                                {@attach fromAction(inertia, () => ({}))}
                                 href={TagController.index().url}
                                 class={{
                                     'bg-zinc-100 text-blue-600':
@@ -139,7 +140,7 @@
 
                         <li>
                             <a
-                                use:inertia
+                                {@attach fromAction(inertia, () => ({}))}
                                 href={CategoryController.index().url}
                                 class={{
                                     'bg-zinc-100 text-blue-600':
@@ -160,7 +161,7 @@
 
                         <li>
                             <a
-                                use:inertia
+                                {@attach fromAction(inertia, () => ({}))}
                                 href={SettingController.edit().url}
                                 class={{
                                     'bg-zinc-100 text-blue-600':

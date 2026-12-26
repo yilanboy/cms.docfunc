@@ -9,6 +9,7 @@
     import { stopPropagation } from '@/helpers.js';
     import { cubicOut } from 'svelte/easing';
     import { inertia, page } from '@inertiajs/svelte';
+    import { fromAction } from 'svelte/attachments';
     import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController';
     import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
     import { onMount } from 'svelte';
@@ -117,8 +118,10 @@
                     <span class="hidden lg:flex lg:items-center">
                         <span
                             class="ml-4 text-base/6 font-semibold text-zinc-900"
-                            aria-hidden="true">{page.props.auth.user.name}</span
+                            aria-hidden="true"
                         >
+                            {page.props.auth.user.name}
+                        </span>
                         <ChevronDown class="ml-2 size-5 text-zinc-400" />
                     </span>
                 </button>
@@ -137,7 +140,7 @@
                         tabindex="-1"
                     >
                         <a
-                            use:inertia
+                            {@attach fromAction(inertia, () => ({}))}
                             href={ProfileController.edit().url}
                             class="flex w-full items-center gap-2 px-3 py-2 text-left text-base text-zinc-900 hover:bg-zinc-100"
                             role="menuitem"
@@ -148,12 +151,12 @@
                             <span>Settings</span>
                         </a>
                         <button
-                            use:inertia={{
+                            {@attach fromAction(inertia, () => ({
                                 href: AuthenticatedSessionController.destroy()
                                     .url,
                                 method: AuthenticatedSessionController.destroy()
                                     .method,
-                            }}
+                            }))}
                             type="button"
                             class="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-base text-zinc-900 hover:bg-zinc-100"
                             role="menuitem"

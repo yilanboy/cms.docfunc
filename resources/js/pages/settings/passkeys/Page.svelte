@@ -210,13 +210,12 @@
                         Delete Passkey
                     </h3>
                     <div class="mt-2">
-                        <p class=" text-gray-500">
+                        <p class="text-gray-500">
                             Are you sure you want to delete the passkey "<span
                                 class="font-medium text-gray-900"
-                                >{passkeyToDelete
-                                    ? passkeyToDelete.name
-                                    : ''}</span
-                            >"? This action cannot be undone.
+                            >
+                                {passkeyToDelete ? passkeyToDelete.name : ''}
+                            </span>"? This action cannot be undone.
                         </p>
                     </div>
                 </div>
@@ -258,7 +257,8 @@
                     <div class="flex items-center justify-between">
                         <p class="text-sm text-zinc-500">
                             {passkeys.length}
-                            {passkeys.length === 1 ? 'passkey' : 'passkeys'} registered
+                            {passkeys.length === 1 ? 'passkey' : 'passkeys'}
+                            registered
                         </p>
                         <button
                             title="Add passkey"
@@ -307,7 +307,8 @@
                                     </span>
                                     <button
                                         onclick={() =>
-                                            openDeleteDialog(passkey)}
+                                            openDeleteDialog(passkey)
+                                        }
                                         class="rounded-md px-2 py-1 text-xs font-medium text-red-500 transition hover:bg-red-50 hover:text-red-600 focus:outline-none"
                                     >
                                         Delete

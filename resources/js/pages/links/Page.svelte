@@ -201,11 +201,12 @@
                         Delete Link
                     </h3>
                     <div class="mt-2">
-                        <p class=" text-gray-500">
+                        <p class="text-gray-500">
                             Are you sure you want to delete the link "<span
                                 class="font-medium text-gray-900"
-                                >{linkToDelete ? linkToDelete.title : ''}</span
-                            >"? This action cannot be undone.
+                            >
+                                {linkToDelete ? linkToDelete.title : ''}
+                            </span>"? This action cannot be undone.
                         </p>
                     </div>
                 </div>
@@ -235,7 +236,7 @@
         <div class="w-full px-4 sm:px-6 lg:px-8">
             <div class="sm:flex sm:items-center">
                 <div class="sm:flex-auto">
-                    <h1 class=" font-semibold text-gray-900">Links</h1>
+                    <h1 class="font-semibold text-gray-900">Links</h1>
                     <p class="mt-2 text-gray-700">
                         Links to recommended resources
                     </p>
@@ -281,14 +282,18 @@
                                         scope="col"
                                         class="relative py-3.5 pr-4 pl-3 sm:pr-0"
                                     >
-                                        <span class="sr-only"
-                                            >Edit and Delete</span
-                                        >
+                                        <span class="sr-only">
+                                            Edit and Delete
+                                        </span>
                                     </th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-200">
-                                {#each links as link (link.id + link.title + link.url)}
+                                {#each
+                                    links as link (link.id +
+                                    link.title +
+                                    link.url)
+                                }
                                     <tr>
                                         <td
                                             class="max-w-16 truncate py-4 pr-3 pl-4 font-medium whitespace-nowrap text-gray-900 sm:pl-0"
@@ -314,7 +319,8 @@
                                                         link.id,
                                                         link.title,
                                                         link.url,
-                                                    )}
+                                                    )
+                                                }
                                                 class="cursor-pointer text-blue-600 hover:text-blue-900"
                                             >
                                                 Edit
@@ -326,7 +332,8 @@
                                                     openDeleteDialog(
                                                         link.id,
                                                         link.title,
-                                                    )}
+                                                    )
+                                                }
                                                 class="cursor-pointer text-red-600 hover:text-red-900"
                                             >
                                                 Delete
