@@ -13,7 +13,7 @@
     import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController';
     import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
     import { onMount } from 'svelte';
-    import { sidebar } from '@/shared/sidebar.svelte.js';
+    import { isDesktop, sidebar } from '@/shared/sidebar.svelte.js';
 
     let mounted = $state(false);
     let dropdownIsOpen = $state(false);
@@ -65,7 +65,7 @@
                 {#if !mounted}
                     <SidebarOpen class="size-5 lg:hidden" />
                     <SidebarClose class="hidden size-5 lg:block" />
-                {:else if sidebar.isOpen}
+                {:else if sidebar.isOpen ?? isDesktop.current}
                     <SidebarClose class="size-5" />
                 {:else}
                     <SidebarOpen class="size-5" />

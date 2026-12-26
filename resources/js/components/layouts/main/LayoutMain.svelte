@@ -20,9 +20,8 @@
     <div
         class={{
             'text-base transition-all duration-300 ease-in-out': true,
-            'pl-0 lg:pl-72': sidebar.isOpen === null,
-            'pl-0': sidebar.isOpen === false,
-            'lg:pl-72': sidebar.isOpen === true,
+            'pl-0': sidebar.isOpen !== true,
+            'lg:pl-72': sidebar.isOpen !== false,
         }}
     >
         {@render children?.()}

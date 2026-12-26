@@ -56,10 +56,9 @@
     inert={!(sidebar.isOpen ?? isDesktop.current)}
     class={{
         'fixed inset-y-0 top-16 z-40 flex w-72 flex-col transition-transform duration-300': true,
-        '-translate-x-[calc(100%+3rem)] lg:translate-x-0':
-            sidebar.isOpen === null,
+        '-translate-x-[calc(100%+3rem)]': sidebar.isOpen !== true,
+        'lg:translate-x-0': sidebar.isOpen === null,
         'translate-x-0': sidebar.isOpen === true,
-        '-translate-x-[calc(100%+3rem)]': sidebar.isOpen === false,
     }}
 >
     <button
